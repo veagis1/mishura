@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#101918">
+<title>Мишура · Авиазавод № 17</title><link rel="icon" href="./mark.svg">
+<style>
+#loading{position:fixed;inset:0;display:grid;place-items:center;z-index:10;background:radial-gradient(ellipse at 50% 40%,#2038356b,transparent 58%),linear-gradient(90deg,#abc8ab07 1px,transparent 1px) center/48px 48px,linear-gradient(#abc8ab07 1px,transparent 1px) center/48px 48px,#101918;color:#f6f5eb;user-select:none;text-align:center}
+#loading[hidden],#loading [hidden]{display:none}
+#loading>div{width:min(360px,82vw);font:500 13px/1.6 'IBM Plex Mono',Consolas,monospace}
+#loading svg{width:66px;height:44px;color:#efbb78;margin-bottom:12px}
+#loading strong{display:block;font:700 56px/1.18 Oswald,'Arial Narrow',sans-serif;letter-spacing:.025em}
+#loading .plant{font-size:12px;letter-spacing:.22em;color:#d9bd95;margin:9px 0 42px}
+#loading .status{display:flex;justify-content:space-between;text-align:left;gap:12px;align-items:baseline}
+#loading output{color:#efbb78;white-space:nowrap}
+#loading .track{height:4px;background:#a6c4bd26;margin-top:12px}
+#loading i{display:block;width:0;height:100%;background:#efbb78;transition:width .18s ease-out}
+#loading small{display:block;margin:12px auto 0;color:#afbfbb;font:inherit;font-size:12px;min-height:20px}
+#retry{font:600 15px Manrope,sans-serif;cursor:pointer;border:none;padding:12px 24px;color:#11211f;background:#efbb78;border-radius:4px;margin-top:18px}
+</style>
+<script>
+window.addEventListener('error',function(event){
+  if(event.target instanceof HTMLScriptElement || event.target instanceof HTMLLinkElement && event.target.rel==='stylesheet'){
+    document.addEventListener('DOMContentLoaded',function(){
+      const label=document.getElementById('stage')
+      if(label)label.textContent='Не удалось загрузить игру'
+      document.getElementById('retry').hidden=false
+    },{once:true})
+  }
+},true)
+</script>
+  <script type="module" crossorigin src="./assets/index-CNitvn_z.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BUvzw4qu.css">
+</head><body style="margin:0;background:#111719;color:#fff;overflow:hidden">
+<div id="loading" role="status"><div>
+<svg viewBox="0 0 60 40" fill="currentColor" aria-hidden="true"><path d="M0 10h22l2 6H5zm9 10h14l2 6h-9zm51-10H38l-2 6h19zm-9 10H37l-2 6h9zM30 0l4 15 11 3-11 3-4 17-4-17-11-3 11-3z"/></svg>
+<strong>МИШУРА</strong><div class="plant">АВИАЗАВОД № 17</div>
+<div class="status"><span id="stage">Запуск игры…</span><output id="percent">0%</output></div>
+<div class="track"><i id="fill"></i></div>
+<small id="amount"></small>
+<button id="retry" hidden onclick="location.reload()">Повторить</button>
+<noscript>Для игры включите JavaScript.</noscript>
+</div></div>
+<canvas id="game"></canvas>
+<main id="ui"></main>
+</body></html>
